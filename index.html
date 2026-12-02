@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaultix | Legal Case & Task Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Custom Tracker Logo -->
+    <header class="hero">
+      <div class="brand-wrap">
+        <div class="logo-box" aria-hidden="true">
+          <svg class="tracker-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="14" fill="url(#logoGrad)" />
+            <path d="M15 16.5C15 15.1193 16.1193 14 17.5 14H27.5L33 19.5V31.5C33 32.8807 31.8807 34 30.5 34H17.5C16.1193 34 15 32.8807 15 31.5V16.5Z" stroke="white" stroke-width="2.2" />
+            <path d="M27 14V20H33" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M19.5 26.5L22.5 29.5L28.5 23.5" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#4F46E5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="hero-tag">VAULTIX LEGAL TECH WORKSPACE</span>
+          <h1>CaseFlow Legal Tracker</h1>
+          <p>Smart matter tracking, deadline alerts, priority filtering, and CSV export.</p>
+        </div>
+      </div>
+      <button type="button" id="exportCsvBtn" class="btn-export">Export CSV</button>
+    </header>
+
+    <!-- Live Summary Stats -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Matters</div>
+        <div class="stat-value" id="totalCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending / Active</div>
+        <div class="stat-value text-amber" id="activeCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value text-green" id="completedCount">0</div>
+      </div>
+    </section>
+
+    <!-- Case / Task Entry Form -->
+    <section class="card">
+      <h2 id="formHeading">Add New Legal Task</h2>
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="editTaskId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="clientName">Client Name *</label>
+            <input type="text" id="clientName" placeholder="e.g., Sharma Enterprises" />
+            <small class="error" id="clientNameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="clientEmail">Client Email *</label>
+            <input type="email" id="clientEmail" placeholder="e.g., legal@sharma.in" />
+            <small class="error" id="clientEmailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="caseType">Matter Type *</label>
+            <select id="caseType">
+              <option value="">-- Select Matter Type --</option>
+              <option value="Contract Review">Contract Review</option>
+              <option value="Compliance & Filing">Compliance & Filing</option>
+              <option value="Dispute / Litigation">Dispute / Litigation</option>
+              <option value="IP & Trademark">IP & Trademark</option>
+            </select>
+            <small class="error" id="caseTypeError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority *</label>
+            <select id="priority">
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Low">Low</option>
+            </select>
+            <small class="error" id="priorityError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="dueDate">Due Date *</label>
+            <input type="date" id="dueDate" />
+            <small class="error" id="dueDateError"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskTitle">Task Description *</label>
+          <input type="text" id="taskTitle" placeholder="e.g., Draft NDA and verify clauses" />
+          <small class="error" id="taskTitleError"></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn-primary">+ Add Legal Task</button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search, Filter & Sort -->
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Search by Case ID, client, or task..." />
+      <select id="statusFilter">
+        <option value="All">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <select id="priorityFilter">
+        <option value="All">All Priorities</option>
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
+      <select id="sortBy">
+        <option value="newest">Sort: Newest First</option>
+        <option value="dueDate">Sort: Nearest Due Date</option>
+        <option value="priority">Sort: High Priority First</option>
+      </select>
+    </section>
+
+    <!-- Task List -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Tracked Matters (<span id="taskCount">0</span> shown)</h2>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
